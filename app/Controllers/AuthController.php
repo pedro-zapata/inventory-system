@@ -30,7 +30,7 @@ class AuthController
         }
 
         if ($this->authService->attemptLogin($email, $password)) {
-            header('Location: /inventory-system/public/dashboard.php');
+            header('Location: ' . BASE_URL . '/public/dashboard.php');
             exit;
         }
 
@@ -41,7 +41,7 @@ class AuthController
     public function logout(): void
     {
         $this->authService->logout();
-        header('Location: /inventory-system/public/index.php');
+        header('Location: ' . BASE_URL . '/public/index.php');
         exit;
     }
 }

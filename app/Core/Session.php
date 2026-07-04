@@ -36,4 +36,15 @@ class Session
     {
         return self::has('user_id');
     }
+
+    public static function requireAuth(): void
+    {
+        if (!self::isAuthenticated()) {
+            header('Location: ' . BASE_URL . '/public/index.php');
+            exit;
+        }
+    }
+
+    
 }
+

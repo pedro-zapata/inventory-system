@@ -1,0 +1,16 @@
+# Entorno
+.env
+
+# Dependencias (si luego usas Composer)
+/vendor/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log

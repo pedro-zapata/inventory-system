@@ -72,4 +72,11 @@ class Category
         $stmt->execute(['id' => $id]);
         return (bool) $stmt->fetch();
     }
+
+    public static function countAll(): int
+    {
+        $pdo = Database::getInstance()->getConnection();
+        return (int) $pdo->query('SELECT COUNT(*) FROM categories')->fetchColumn();
+    }
+
 }

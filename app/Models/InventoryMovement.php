@@ -42,4 +42,30 @@ class InventoryMovement
         );
         $stmt->execute(['quantity' => $quantity, 'product_id' => $productId]);
     }
+
+    public static function countToday(): int
+    {
+        $pdo = Database::getInstance()->getConnection();
+        $stmt = $pdo->query(
+            "SELECT COUNT(*) FROM inventory_movements WHERE DATE(created_at) = CURDATE()"
+        );
+        return (int) $stmt->fetchColumn();
+    }
+
+    public static function recent(int $limit = 5): array
+    {
+        $pdo = Database::getInstance()->getConnection();
+        $stmt = $pdo->prepare(
+            'SELECT m.*, p.name AS product_name, p.sku, u.full_name AS user_name
+            FROM inventory_movements m
+            INNER JOIN products p ON p.id = m.product_id
+            INNER JOIN users u ON u.id = m.user_id
+            ORDER BY m.created_at DESC
+            LIMIT :limit'
+        );
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
 }

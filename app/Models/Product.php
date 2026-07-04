@@ -86,4 +86,25 @@ class Product
         $stmt->execute(['id' => $id]);
         return (bool) $stmt->fetch();
     }
+
+
+    public static function countAll(): int
+    {
+        $pdo = Database::getInstance()->getConnection();
+        return (int) $pdo->query('SELECT COUNT(*) FROM products')->fetchColumn();
+    }
+
+    public static function lowStock(): array
+    {
+        $pdo = Database::getInstance()->getConnection();
+        $stmt = $pdo->query(
+            'SELECT p.*, c.name AS category_name
+            FROM products p
+            INNER JOIN categories c ON c.id = p.category_id
+            WHERE p.stock_quantity <= p.minimum_stock
+            ORDER BY p.stock_quantity ASC'
+        );
+        return $stmt->fetchAll();
+    }
+
 }

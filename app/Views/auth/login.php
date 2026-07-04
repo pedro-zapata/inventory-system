@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Iniciar sesión — Sistema de Inventario</title>
-    <link rel="stylesheet" href="/inventory-system/public/assets/css/auth.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/auth.css">
 </head>
 <body>
     <div class="login-container">
@@ -14,7 +14,7 @@
             <div class="alert alert-error"><?= htmlspecialchars($error) ?></div>
         <?php endif; ?>
 
-        <form action="/inventory-system/public/login.php" method="POST" class="login-form">
+        <form action="<?= BASE_URL ?>/public/login.php" method="POST" class="login-form">
             <label for="email">Correo electrónico</label>
             <input type="email" id="email" name="email" required autofocus>
 
